@@ -101,7 +101,7 @@ export async function fetchState(): Promise<TerasState | null> {
     if (typeof raw === "string") return JSON.parse(raw) as TerasState;
     return raw;
   } catch (e) {
-    console.error("fetchState (redis) failed", e);
+    console.warn("fetchState (redis) failed", e);
     return null;
   }
 }
@@ -133,7 +133,7 @@ export async function fetchStateUncached(): Promise<TerasState | null> {
       nextRetargetBlock: Number(cfg.nextRetargetBlock.toString()),
     };
   } catch (e) {
-    console.error("fetchState failed", e);
+    console.warn("fetchState failed", e);
     return null;
   }
 }
@@ -170,7 +170,7 @@ export async function fetchRecentBlocks(limit = 12): Promise<MinedBlock[]> {
       typeof m === "string" ? (JSON.parse(m) as MinedBlock) : (m as MinedBlock)
     );
   } catch (e) {
-    console.error("fetchRecentBlocks (redis) failed", e);
+    console.warn("fetchRecentBlocks (redis) failed", e);
     return [];
   }
 }
@@ -214,7 +214,7 @@ export async function fetchRecentBlocksUncached(
     }
     return out;
   } catch (e) {
-    console.error("fetchRecentBlocks failed", e);
+    console.warn("fetchRecentBlocks failed", e);
     return [];
   }
 }
@@ -251,7 +251,7 @@ async function fetchRecentBlockRecords(limit: number): Promise<MinedBlock[]> {
       typeof m === "string" ? (JSON.parse(m) as MinedBlock) : (m as MinedBlock)
     );
   } catch (e) {
-    console.error("fetchRecentBlockRecords (redis) failed", e);
+    console.warn("fetchRecentBlockRecords (redis) failed", e);
     return [];
   }
 }
@@ -460,7 +460,7 @@ export async function updateAllTimeAggregator(): Promise<{
     await redis.set(ALLTIME_CURSOR, newest);
     return { processed, newest };
   } catch (e) {
-    console.error("updateAllTimeAggregator failed", e);
+    console.warn("updateAllTimeAggregator failed", e);
     return { processed: 0, newest: null };
   }
 }
@@ -569,7 +569,7 @@ export async function fetchAllTimeLeaderboardUncached(
 
     return rows;
   } catch (e) {
-    console.error("fetchAllTimeLeaderboard failed", e);
+    console.warn("fetchAllTimeLeaderboard failed", e);
     return [];
   }
 }
@@ -660,7 +660,7 @@ export async function fetchBlocksPage(
       nextCursor: exhausted && blocks.length === 0 ? null : nextCursor,
     };
   } catch (e) {
-    console.error("fetchBlocksPage failed", e);
+    console.warn("fetchBlocksPage failed", e);
     return { blocks: [], nextCursor: null };
   }
 }
@@ -704,7 +704,7 @@ async function fetchAllMinedInRange(scan: number): Promise<MinedBlock[]> {
     }
     return out;
   } catch (e) {
-    console.error("fetchAllMinedInRange failed", e);
+    console.warn("fetchAllMinedInRange failed", e);
     return [];
   }
 }

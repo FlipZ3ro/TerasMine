@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { MAINNET_MINT } from "@/lib/constants";
 
 export function Hero() {
@@ -25,10 +25,12 @@ export function Hero() {
     <section
       ref={wrapRef}
       className="relative pt-28 md:pt-36 pb-20 md:pb-28 px-5 md:px-8 overflow-hidden"
-      style={{
-        ["--mx" as any]: "50%",
-        ["--my" as any]: "30%",
-      }}
+      style={
+        {
+          "--mx": "50%",
+          "--my": "30%",
+        } as CSSProperties
+      }
     >
       {/* Cursor spotlight */}
       <div
