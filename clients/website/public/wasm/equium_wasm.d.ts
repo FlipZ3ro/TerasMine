@@ -69,14 +69,14 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly __wbg_equihashsolution_free: (a: number, b: number) => void;
+    readonly build_input_block: (a: number, b: number, c: number, d: number, e: bigint) => [number, number];
+    readonly equihashsolution_attempts: (a: number) => number;
     readonly equihashsolution_nonce: (a: number) => [number, number];
     readonly equihashsolution_soln_indices: (a: number) => [number, number];
-    readonly equihashsolution_attempts: (a: number) => number;
-    readonly solve_block: (a: number, b: number, c: number, d: number, e: number, f: number, g: bigint, h: number, i: number, j: number) => number;
     readonly solution_hash: (a: number, b: number, c: number, d: number) => [number, number];
-    readonly build_input_block: (a: number, b: number, c: number, d: number, e: bigint) => [number, number];
-    readonly validate_gpu_solution: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number];
+    readonly solve_block: (a: number, b: number, c: number, d: number, e: number, f: number, g: bigint, h: number, i: number, j: number) => number;
     readonly try_nonce_with_leaves: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number];
+    readonly validate_gpu_solution: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number];
     readonly version: () => [number, number];
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_malloc: (a: number, b: number) => number;

@@ -170,16 +170,26 @@ export function startMiner(opts: MinerOptions): MinerHandle {
   const tierReady: Promise<void> = new Promise((r) => {
     tierResolve = r;
   });
+  // Allow forcing CPU-only via env. The WebGPU full-GPU and hybrid paths
+  // use a WGSL blake2b that does not produce byte-identical leaves with
+  // the on-chain SBF blake2b on every adapter, which makes the resulting
+  // solutions fail `equihash::is_valid_solution` on chain. Setting
+  // NEXT_PUBLIC_FORCE_CPU_SOLVER=1 forces the pure-WASM scalar path.
+  const FORCE_CPU =
+    typeof process !== "undefined" &&
+    process.env.NEXT_PUBLIC_FORCE_CPU_SOLVER === "1";
   (async () => {
-    if (await probeFullGpu()) {
+    if (!FORCE_CPU && (await probeFullGpu())) {
       // Full-GPU bypasses workers entirely.
-    } else if (await probeHybrid()) {
+    } else if (!FORCE_CPU && (await probeHybrid())) {
       spawnWorkers(workerCount);
     } else {
       tier = "cpu";
       cb.log(
         "info",
-        "GPU unavailable — running CPU-only (WebGPU not supported here)"
+        FORCE_CPU
+          ? "CPU-only solver (NEXT_PUBLIC_FORCE_CPU_SOLVER=1)"
+          : "GPU unavailable — running CPU-only (WebGPU not supported here)"
       );
       spawnWorkers(workerCount);
     }

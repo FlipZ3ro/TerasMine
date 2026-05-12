@@ -14,7 +14,7 @@
 import init, {
   solve_block,
   try_nonce_with_leaves,
-} from "/wasm/equium_wasm.js";
+} from "/wasm/equium_wasm.js?v=teras2";
 
 let ready = null;
 
