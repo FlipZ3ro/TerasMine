@@ -1,37 +1,47 @@
 @import "tailwindcss";
 
-@theme {
-  /* Base palette */
-  --color-bg: #08090c;
-  --color-bg-elev: #11141a;
-  --color-panel: #161a23;
-  --color-panel-2: #1c2230;
-  --color-border: #232a36;
-  --color-border-bright: #2e3645;
+:root {
+  /* Aurora midnight palette */
+  --color-bg: #07071a;
+  --color-bg-elev: #0e0e26;
+  --color-panel: #14143a;
+  --color-panel-2: #1d1d4a;
+  --color-border: #2a2a55;
+  --color-border-bright: #3d3d7a;
 
   /* Text */
-  --color-fg: #f1ede6;
-  --color-fg-soft: #d3cdc1;
-  --color-fg-dim: #8b8478;
-  --color-fg-faint: #4a4640;
+  --color-fg: #f5f6ff;
+  --color-fg-soft: #c9cae8;
+  --color-fg-dim: #8b8db8;
+  --color-fg-faint: #4d4f80;
 
-  /* Brand */
-  --color-rose: #e85a8d;
-  --color-rose-bright: #ff6f9c;
-  --color-rose-soft: #4a1f30;
+  /* Brand — electric violet → cyan */
+  --color-rose: #a78bfa;
+  --color-rose-bright: #c4b5fd;
+  --color-rose-soft: #2e1e5a;
 
   /* Accents */
-  --color-cream: #f5e6d3;
-  --color-mint: #6ee7b7;
-  --color-gold: #facc15;
-  --color-teal: #7dd3fc;
+  --color-cream: #e0e7ff;
+  --color-mint: #34d399;
+  --color-gold: #fbbf24;
+  --color-teal: #22d3ee;
 
   /* Fonts */
-  --font-display: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont,
-    system-ui, sans-serif;
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-headline: "Big Shoulders Display", "Outfit", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
 }
+
+h1, h2, h3 {
+  font-family: var(--font-headline);
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+h1 { line-height: 0.88; }
+h2 { line-height: 0.92; }
 
 html {
   scroll-behavior: smooth;
@@ -44,85 +54,155 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-feature-settings: "ss01", "cv11";
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* Subtle dot grid background for the whole site */
+/* Layer 1: huge aurora blobs */
 body::before {
+  content: "";
+  position: fixed;
+  inset: -30%;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(167, 139, 250, 0.55), transparent 38%),
+    radial-gradient(circle at 85% 12%, rgba(34, 211, 238, 0.38), transparent 42%),
+    radial-gradient(circle at 50% 95%, rgba(232, 90, 141, 0.32), transparent 48%),
+    radial-gradient(circle at 92% 78%, rgba(251, 191, 36, 0.22), transparent 40%),
+    radial-gradient(circle at 8% 70%, rgba(52, 211, 153, 0.2), transparent 38%);
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+  filter: blur(60px);
+}
+
+/* Layer 2: starfield + noise grain */
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: radial-gradient(
-    rgba(241, 237, 230, 0.035) 1px,
-    transparent 1px
-  );
-  background-size: 32px 32px;
-  background-position: 0 0;
-  mask-image: radial-gradient(
-    ellipse at top,
-    black 0%,
-    rgba(0, 0, 0, 0.6) 60%,
-    transparent 100%
-  );
+  background:
+    /* dense small stars */
+    radial-gradient(1px 1px at 20px 30px, rgba(245,246,255,0.5), transparent),
+    radial-gradient(1px 1px at 150px 80px, rgba(245,246,255,0.4), transparent),
+    radial-gradient(2px 2px at 80px 200px, rgba(245,246,255,0.55), transparent),
+    radial-gradient(1px 1px at 300px 150px, rgba(245,246,255,0.45), transparent),
+    radial-gradient(1.5px 1.5px at 450px 50px, rgba(167,139,250,0.7), transparent),
+    radial-gradient(1px 1px at 600px 250px, rgba(34,211,238,0.55), transparent),
+    radial-gradient(2px 2px at 750px 350px, rgba(245,246,255,0.5), transparent),
+    radial-gradient(1px 1px at 900px 100px, rgba(245,246,255,0.4), transparent),
+    radial-gradient(1.5px 1.5px at 1050px 280px, rgba(232,90,141,0.6), transparent),
+    radial-gradient(1px 1px at 1200px 180px, rgba(245,246,255,0.5), transparent);
+  background-size: 1400px 700px;
+  background-repeat: repeat;
+  opacity: 0.7;
+  animation: stars-twinkle 6s ease-in-out infinite alternate;
+}
+
+/* Layer 3: noise grain overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main, nav, footer {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate(0%, 0%) rotate(0deg) scale(1); }
+  25%  { transform: translate(3%, -4%) rotate(-3deg) scale(1.05); }
+  50%  { transform: translate(-2%, 3%) rotate(2deg) scale(0.95); }
+  75%  { transform: translate(-4%, -2%) rotate(-1deg) scale(1.04); }
+  100% { transform: translate(2%, 2%) rotate(1deg) scale(1); }
+}
+
+@keyframes stars-twinkle {
+  0%   { opacity: 0.6; }
+  100% { opacity: 0.9; }
+}
+
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Selection */
 ::selection {
   background-color: var(--color-rose);
-  color: var(--color-fg);
+  color: var(--color-bg);
 }
 
 /* Custom utilities */
-@utility text-balance {
+.text-balance {
   text-wrap: balance;
 }
 
-@utility glow-rose {
-  box-shadow:
-    0 0 0 1px rgba(232, 90, 141, 0.25),
-    0 20px 50px -10px rgba(232, 90, 141, 0.4),
-    0 8px 20px -4px rgba(232, 90, 141, 0.3);
+/* Gradient title text */
+.text-aurora {
+  background: linear-gradient(
+    135deg,
+    #c4b5fd 0%,
+    #a78bfa 30%,
+    #22d3ee 65%,
+    #34d399 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  animation: aurora-text 8s ease-in-out infinite alternate;
 }
 
-@utility glow-rose-soft {
-  box-shadow:
-    0 0 0 1px rgba(232, 90, 141, 0.15),
-    0 12px 32px -8px rgba(232, 90, 141, 0.22);
+@keyframes aurora-text {
+  0%   { background-position:   0% 50%; }
+  100% { background-position: 100% 50%; }
 }
 
-@utility border-grad-rose {
+.glow-rose {
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.35),
+    0 18px 48px -10px rgba(167, 139, 250, 0.45),
+    0 8px 22px -4px rgba(34, 211, 238, 0.25);
+}
+
+.glow-rose-soft {
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.2),
+    0 12px 32px -8px rgba(167, 139, 250, 0.28);
+}
+
+.border-grad-rose {
   border-image: linear-gradient(
       135deg,
-      rgba(232, 90, 141, 0.4),
-      rgba(232, 90, 141, 0.05) 50%,
-      rgba(232, 90, 141, 0.4)
+      rgba(167, 139, 250, 0.5),
+      rgba(34, 211, 238, 0.05) 50%,
+      rgba(167, 139, 250, 0.5)
     )
     1;
 }
 
 /* Marquee animation for live stats */
 @keyframes scroll-x {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
 
 .marquee {
   animation: scroll-x 40s linear infinite;
 }
 
-/* Status dot pulse */
+/* Status dot pulse — mint */
 @keyframes pulse-dot {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(110, 231, 183, 0.7);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(110, 231, 183, 0);
-  }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  50%      { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
 }
 
 .live-dot {
@@ -131,42 +211,91 @@ body::before {
 
 /* Subtle reveal on scroll for sections */
 @keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .fade-up {
   animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-/* Glass effect for navbar */
-@utility glass {
-  background: rgba(17, 20, 26, 0.65);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+/* Glassmorphism — frosted glass card */
+.glass {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 20, 58, 0.55) 0%,
+    rgba(14, 14, 38, 0.55) 100%
+  );
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(167, 139, 250, 0.12);
 }
 
-/* Wallet Adapter button restyle — match rose palette */
+.glass-strong {
+  background: linear-gradient(
+    135deg,
+    rgba(29, 29, 74, 0.75) 0%,
+    rgba(14, 14, 38, 0.75) 100%
+  );
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+}
+
+/* Iridescent border for cards */
+.ring-aurora {
+  position: relative;
+}
+.ring-aurora::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.55),
+    rgba(34, 211, 238, 0.18) 40%,
+    rgba(232, 90, 141, 0.3) 75%,
+    rgba(167, 139, 250, 0.55)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(167,139,250,0.5), rgba(34,211,238,0.4));
+  border-radius: 999px;
+  border: 2px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(167,139,250,0.75), rgba(34,211,238,0.6));
+}
+
+/* Wallet Adapter button restyle */
 .wallet-adapter-button {
   font-family: var(--font-display) !important;
   font-weight: 700 !important;
   height: 44px !important;
   padding: 0 22px !important;
   border-radius: 9999px !important;
-  background: var(--color-rose) !important;
+  background: linear-gradient(135deg, var(--color-rose), var(--color-teal)) !important;
   color: var(--color-bg) !important;
   font-size: 14px !important;
-  transition: background 120ms, transform 120ms !important;
+  transition: filter 120ms, transform 120ms !important;
   border: none !important;
+  box-shadow: 0 8px 24px -8px rgba(167, 139, 250, 0.6) !important;
 }
 .wallet-adapter-button:not([disabled]):hover {
-  background: var(--color-rose-bright) !important;
+  filter: brightness(1.12) saturate(1.1);
+  transform: translateY(-1px);
 }
 .wallet-adapter-button-start-icon,
 .wallet-adapter-button-end-icon {
@@ -190,6 +319,7 @@ body::before {
   border-radius: 14px !important;
   height: auto !important;
   padding: 14px 18px !important;
+  box-shadow: none !important;
 }
 .wallet-adapter-modal-list .wallet-adapter-button:hover {
   background: var(--color-panel-2) !important;

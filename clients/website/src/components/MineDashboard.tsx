@@ -275,18 +275,47 @@ export function MineDashboard() {
                     ? "Add your own RPC above first"
                     : ""
             }
-            className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[var(--color-rose)] text-[var(--color-bg)] text-[16px] font-bold hover:bg-[var(--color-rose-bright)] transition-all glow-rose hover:scale-[1.01] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[var(--color-rose)] disabled:hover:scale-100"
+            className="group relative inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-[16px] font-bold text-[var(--color-bg)] glow-rose transition-transform hover:scale-[1.03] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
+            style={{
+              background:
+                "linear-gradient(135deg, #c4b5fd 0%, #a78bfa 35%, #22d3ee 100%)",
+            }}
           >
             <PlayIcon />
             Start mining
+            <span
+              aria-hidden
+              className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+              style={{
+                boxShadow:
+                  "0 0 28px 4px rgba(167,139,250,0.55), 0 0 60px 10px rgba(34,211,238,0.25)",
+              }}
+            />
           </button>
         ) : (
           <button
             onClick={stop}
-            className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full border-2 border-[var(--color-rose)] text-[var(--color-rose)] text-[16px] font-bold hover:bg-[var(--color-rose)] hover:text-[var(--color-bg)] transition-all"
+            className="relative inline-flex items-center gap-2.5 px-7 py-4 rounded-full text-[16px] font-bold text-[var(--color-fg)] glass-strong hover:scale-[1.03] transition-transform overflow-hidden"
           >
+            <span
+              aria-hidden
+              className="absolute inset-0 opacity-90"
+              style={{
+                background:
+                  "linear-gradient(135deg, rgba(232,90,141,0.3), rgba(167,139,250,0.18) 60%, transparent)",
+              }}
+            />
+            <span
+              aria-hidden
+              className="absolute inset-0 rounded-full pointer-events-none"
+              style={{
+                boxShadow:
+                  "inset 0 0 0 1px rgba(232,90,141,0.55), 0 12px 32px -10px rgba(232,90,141,0.45)",
+                animation: "pulse-dot 1.6s ease-in-out infinite",
+              }}
+            />
             <StopIcon />
-            Stop
+            <span className="relative">Stop</span>
           </button>
         )}
         <button
@@ -365,10 +394,20 @@ function WalletPanel({
   eqmBalance: bigint;
 }) {
   return (
-    <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-elev)] p-6">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div className="ring-aurora rounded-3xl glass-strong p-6 relative overflow-hidden">
+      {/* Decorative gradient orb */}
+      <div
+        aria-hidden
+        className="absolute -top-24 -right-24 w-64 h-64 rounded-full pointer-events-none opacity-50 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(167,139,250,0.45) 0%, transparent 70%)",
+        }}
+      />
+      <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--color-fg-dim)] mb-1.5 font-semibold">
+          <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--color-fg-dim)] mb-1.5 font-semibold flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-mint)] live-dot" />
             Mining wallet
           </div>
           <div className="font-mono text-[14px] md:text-[16px] font-semibold text-[var(--color-teal)] break-all">
@@ -383,7 +422,7 @@ function WalletPanel({
             <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--color-fg-dim)] mb-0.5 font-semibold">
               SOL
             </div>
-            <div className="text-[24px] font-bold text-[var(--color-fg)]">
+            <div className="text-[26px] font-black tracking-[-0.02em] text-[var(--color-fg)]">
               {solBalance !== null ? solBalance.toFixed(3) : "—"}
             </div>
           </div>
@@ -391,7 +430,9 @@ function WalletPanel({
             <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--color-rose)] mb-0.5 font-semibold">
               TRS
             </div>
-            <div className="text-[24px] font-bold text-[var(--color-rose)]">
+            <div
+              className="text-[26px] font-black tracking-[-0.02em] text-aurora"
+            >
               {formatEqm(eqmBalance)}
             </div>
           </div>
@@ -579,24 +620,37 @@ function BigStat({
   accent: "rose" | "gold" | "mint" | "teal" | "fg-dim";
   live?: boolean;
 }) {
-  const color = {
-    rose: "var(--color-rose)",
-    gold: "var(--color-gold)",
-    mint: "var(--color-mint)",
-    teal: "var(--color-teal)",
-    "fg-dim": "var(--color-fg-dim)",
+  const palette = {
+    rose: { fg: "var(--color-rose)", glow: "rgba(167,139,250,0.45)" },
+    gold: { fg: "var(--color-gold)", glow: "rgba(251,191,36,0.4)" },
+    mint: { fg: "var(--color-mint)", glow: "rgba(52,211,153,0.42)" },
+    teal: { fg: "var(--color-teal)", glow: "rgba(34,211,238,0.42)" },
+    "fg-dim": { fg: "var(--color-fg-dim)", glow: "rgba(139,141,184,0.2)" },
   }[accent];
   return (
-    <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)] p-5 relative overflow-hidden">
+    <div
+      className="ring-aurora rounded-2xl glass p-5 relative overflow-hidden group hover:scale-[1.02] transition-transform"
+      style={{ boxShadow: `0 14px 36px -20px ${palette.glow}` }}
+    >
+      <span
+        aria-hidden
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"
+        style={{
+          background: `radial-gradient(120% 80% at 20% 0%, ${palette.glow} 0%, transparent 55%)`,
+        }}
+      />
       {live && (
         <span className="absolute top-3 right-3 w-2 h-2 rounded-full bg-[var(--color-mint)] live-dot" />
       )}
-      <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--color-fg-dim)] mb-2 font-semibold">
+      <div className="relative text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--color-fg-dim)] mb-2 font-semibold">
         {label}
       </div>
       <div
-        className="text-[24px] md:text-[30px] font-bold tracking-[-0.02em] leading-none"
-        style={{ color }}
+        className="relative text-[26px] md:text-[34px] font-black tracking-[-0.025em] leading-none"
+        style={{
+          color: palette.fg,
+          textShadow: `0 0 28px ${palette.glow}`,
+        }}
       >
         {value}
       </div>

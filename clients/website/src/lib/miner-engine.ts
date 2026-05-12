@@ -375,7 +375,21 @@ export function startMiner(opts: MinerOptions): MinerHandle {
       } finally {
         submitting = false;
         cb.onStatus("solving");
-        if (!stopped && currentConfig) dispatchTo(slot, currentConfig);
+        // Refresh on-chain state before re-dispatching. The block_height
+        // is embedded in the Equihash input, so a worker that re-solves
+        // against a stale `currentConfig` produces a solution for the
+        // wrong I-block — it then fails on chain with InvalidEquihash.
+        // We can't wait for the 4s supervisor poll here.
+        if (!stopped) {
+          try {
+            const fresh = await fetchConfig(program);
+            if (fresh) {
+              currentConfig = fresh;
+              cb.onConfig(fresh);
+            }
+          } catch {}
+          if (currentConfig) dispatchTo(slot, currentConfig);
+        }
       }
     };
 

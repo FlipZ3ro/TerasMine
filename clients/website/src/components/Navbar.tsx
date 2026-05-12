@@ -42,15 +42,24 @@ export function Navbar() {
             className="flex items-center gap-2.5 pl-3 pr-4 py-1 rounded-full hover:bg-white/[0.03] transition-colors group"
             aria-label="Teras home"
           >
-            <Image
-              src="/logo.png"
-              alt=""
-              width={28}
-              height={28}
-              className="rounded-md transition-transform group-hover:scale-105"
-              priority
-            />
-            <span className="text-[15px] font-bold tracking-tight">
+            <span
+              className="relative w-7 h-7 rounded-md grid place-items-center transition-transform group-hover:scale-105"
+              style={{
+                background:
+                  "linear-gradient(135deg, #a78bfa 0%, #22d3ee 100%)",
+                boxShadow: "0 6px 18px -6px rgba(167,139,250,0.6)",
+              }}
+            >
+              <Image
+                src="/logo.png"
+                alt=""
+                width={20}
+                height={20}
+                className="rounded-sm"
+                priority
+              />
+            </span>
+            <span className="text-[15px] font-bold tracking-tight text-aurora">
               Teras
             </span>
             <span className="hidden sm:inline text-[11px] font-mono text-[var(--color-rose)] tracking-wider font-semibold pl-1">
@@ -63,9 +72,19 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                style={
+                  link.primary
+                    ? {
+                        background:
+                          "linear-gradient(135deg, #c4b5fd 0%, #a78bfa 40%, #22d3ee 100%)",
+                        boxShadow:
+                          "0 8px 20px -8px rgba(167,139,250,0.55)",
+                      }
+                    : undefined
+                }
                 className={
                   link.primary
-                    ? "flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[var(--color-rose)] text-[var(--color-bg)] text-[13px] font-bold hover:bg-[var(--color-rose-bright)] transition-colors ml-1"
+                    ? "flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[var(--color-bg)] text-[13px] font-bold hover:scale-[1.03] transition-transform ml-1"
                     : "px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[var(--color-fg-soft)] hover:text-[var(--color-fg)] hover:bg-white/[0.04] transition-colors"
                 }
               >
