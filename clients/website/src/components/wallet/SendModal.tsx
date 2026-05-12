@@ -17,11 +17,11 @@ import {
 } from "@solana/spl-token";
 import { detectTokenProgram } from "@/lib/program";
 
-const EQM_DECIMALS = 6;
+const TRS_DECIMALS = 6;
 const SOL_FEE_BUFFER_LAMPORTS = 5_000; // typical signature fee
-const EQM_RENT_BUFFER_LAMPORTS = 0.0021 * LAMPORTS_PER_SOL; // ATA creation if recipient is new
+const TRS_RENT_BUFFER_LAMPORTS = 0.0021 * LAMPORTS_PER_SOL; // ATA creation if recipient is new
 
-type Token = "SOL" | "EQM";
+type Token = "SOL" | "TRS";
 type Status =
   | { kind: "idle" }
   | { kind: "sending" }
@@ -77,7 +77,7 @@ export function SendModal({
   const max =
     token === "SOL"
       ? Math.max(0, ((solLamports ?? 0) - SOL_FEE_BUFFER_LAMPORTS) / LAMPORTS_PER_SOL)
-      : Number(eqmBase) / 10 ** EQM_DECIMALS;
+      : Number(eqmBase) / 10 ** TRS_DECIMALS;
 
   const amountNum = Number.parseFloat(amount);
   const amountValid = Number.isFinite(amountNum) && amountNum > 0 && amountNum <= max;
@@ -88,11 +88,11 @@ export function SendModal({
     status.kind !== "sending" &&
     amountValid &&
     recipientValid &&
-    (token !== "EQM" || mint !== null);
+    (token !== "TRS" || mint !== null);
 
   const setMax = () => {
     if (token === "SOL") setAmount(max.toFixed(6));
-    else setAmount(max.toFixed(EQM_DECIMALS));
+    else setAmount(max.toFixed(TRS_DECIMALS));
   };
 
   const send = async () => {
@@ -144,7 +144,7 @@ export function SendModal({
         }
 
         const baseUnits = BigInt(
-          Math.round(amountNum * 10 ** EQM_DECIMALS)
+          Math.round(amountNum * 10 ** TRS_DECIMALS)
         );
         tx.add(
           createTransferCheckedInstruction(
@@ -153,7 +153,7 @@ export function SendModal({
             destAta,
             fromPubkey,
             baseUnits,
-            EQM_DECIMALS,
+            TRS_DECIMALS,
             [],
             tokenProgram
           )
@@ -231,7 +231,7 @@ export function SendModal({
 
         {/* Token toggle */}
         <div className="grid grid-cols-2 gap-2 mb-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-1">
-          {(["SOL", "EQM"] as const).map((t) => (
+          {(["SOL", "TRS"] as const).map((t) => (
             <button
               key={t}
               onClick={() => setToken(t)}
@@ -252,7 +252,7 @@ export function SendModal({
             <span className="font-bold text-[var(--color-fg)]">
               {token === "SOL"
                 ? `${((solLamports ?? 0) / LAMPORTS_PER_SOL).toFixed(4)} SOL`
-                : `${(Number(eqmBase) / 10 ** EQM_DECIMALS).toFixed(EQM_DECIMALS)} EQM`}
+                : `${(Number(eqmBase) / 10 ** TRS_DECIMALS).toFixed(TRS_DECIMALS)} TRS`}
             </span>
           </span>
           <button
@@ -320,7 +320,7 @@ export function SendModal({
           </p>
         )}
 
-        {token === "EQM" && (
+        {token === "TRS" && (
           <p className="text-[11px] text-[var(--color-fg-dim)] mt-3">
             If the recipient has never held this token, a small SOL fee
             (~0.002 SOL) will be paid from this wallet to create their account.
@@ -334,7 +334,7 @@ export function SendModal({
               ✓ Sent
             </div>
             <a
-              href={`https://solscan.io/tx/${status.sig}`}
+              href={`https://solscan.io/tx/${status.sig}?cluster=devnet`}
               target="_blank"
               rel="noreferrer noopener"
               className="font-mono text-[11px] text-[var(--color-teal)] hover:underline break-all"

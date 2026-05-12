@@ -5,7 +5,7 @@ export function HowItWorks() {
         <SectionHeader
           kicker="How it works"
           title="Proof-of-work on Solana."
-          sub="Mine $EQM with an Equihash 96,5 GPU miner — wgpu shaders run on Metal, Vulkan, or DX12, no CUDA, no driver install. The protocol is memory-bound, so it stays ASIC-resistant: anyone with a GPU mines on a level playing field with anyone else."
+          sub="Mine $TRS with an Equihash 96,5 GPU miner — wgpu shaders run on Metal, Vulkan, or DX12, no CUDA, no driver install. The protocol is memory-bound, so it stays ASIC-resistant: anyone with a GPU mines on a level playing field with anyone else."
         />
 
         <div className="mt-16 grid md:grid-cols-3 gap-4">
@@ -23,7 +23,7 @@ export function HowItWorks() {
           <StepCard
             num="03"
             title="Earn"
-            body="Submit the solution as a Solana transaction. The on-chain program verifies it and transfers 25 EQM to your wallet. Rounds close roughly every minute."
+            body="Submit the solution as a Solana transaction. The on-chain program verifies it and transfers 25 TRS to your wallet. Rounds close roughly every minute."
           />
         </div>
 
@@ -37,7 +37,7 @@ export function HowItWorks() {
           <InfoCallout
             kicker="Emission"
             title="Block reward halves every ~8.6 months."
-            body="The reward starts at 25 EQM per block and halves at fixed intervals: 12.5, 6.25, and so on. The emission curve mirrors Bitcoin, mapped to roughly one-minute blocks, so 99% of supply is produced within the first decade."
+            body="The reward starts at 25 TRS per block and halves at fixed intervals: 12.5, 6.25, and so on. The emission curve mirrors Bitcoin, mapped to roughly one-minute blocks, so 99% of supply is produced within the first decade."
           />
         </div>
       </div>

@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "equium:rpc-override";
+const CLUSTER = process.env.NEXT_PUBLIC_CLUSTER || "mainnet-beta";
+const IS_DEVNET = CLUSTER === "devnet";
+const DEFAULT_DEVNET_RPC = "https://api.devnet.solana.com";
 
 /** Mask `?api-key=…` segments so we don't accidentally render anyone's key
  * in the dashboard if they happen to share their screen. */
@@ -20,6 +23,11 @@ function isLikelyValidRpc(url: string): { ok: boolean; reason?: string } {
   if (!trimmed) return { ok: false };
   if (!/^https?:\/\//i.test(trimmed))
     return { ok: false, reason: "must start with https://" };
+  if (IS_DEVNET) {
+    if (trimmed.includes("api.mainnet-beta.solana.com"))
+      return { ok: false, reason: "that's mainnet — we're on devnet" };
+    return { ok: true };
+  }
   if (trimmed.includes("api.mainnet-beta.solana.com"))
     return {
       ok: false,
@@ -44,13 +52,23 @@ export function RpcGate({ onChange }: Props) {
 
   useEffect(() => {
     try {
-      const v = localStorage.getItem(STORAGE_KEY);
+      let v = localStorage.getItem(STORAGE_KEY);
+      if (IS_DEVNET) {
+        // Auto-seed or auto-correct: if no override OR a stale mainnet
+        // URL is stored from a previous session, replace it with the
+        // public devnet RPC (devnet has no quota worth gating).
+        if (!v || /mainnet/i.test(v)) {
+          v = DEFAULT_DEVNET_RPC;
+          localStorage.setItem(STORAGE_KEY, v);
+          onChange?.(v);
+        }
+      }
       setSaved(v && v.length > 0 ? v : null);
       if (!v) setEditing(true);
     } catch {
       setEditing(true);
     }
-  }, []);
+  }, [onChange]);
 
   const validation = touched ? isLikelyValidRpc(draft) : { ok: true };
 
@@ -125,16 +143,29 @@ export function RpcGate({ onChange }: Props) {
         Plug in your RPC.
       </h3>
       <p className="text-[14px] leading-[1.6] text-[var(--color-fg-dim)] mb-4 max-w-2xl">
-        Mining in the browser needs a Solana RPC endpoint for transaction
-        submission and live state polling. We can't share ours — one
-        miner saturates a free tier in minutes.{" "}
-        <Link
-          href="/docs/rpc"
-          className="text-[var(--color-rose)] font-semibold hover:underline"
-        >
-          Grab a free Helius key here
-        </Link>{" "}
-        — 5 minutes, no credit card, 100k requests/day.
+        {IS_DEVNET ? (
+          <>
+            Mining in the browser needs a Solana RPC endpoint for transaction
+            submission and live state polling. The public devnet RPC{" "}
+            <code className="text-[12px] font-mono text-[var(--color-fg-soft)]">
+              api.devnet.solana.com
+            </code>{" "}
+            works out of the box — no signup, no key.
+          </>
+        ) : (
+          <>
+            Mining in the browser needs a Solana RPC endpoint for transaction
+            submission and live state polling. We can't share ours — one
+            miner saturates a free tier in minutes.{" "}
+            <Link
+              href="/docs/rpc"
+              className="text-[var(--color-rose)] font-semibold hover:underline"
+            >
+              Grab a free Helius key here
+            </Link>{" "}
+            — 5 minutes, no credit card, 100k requests/day.
+          </>
+        )}
       </p>
 
       <div className="space-y-2">
@@ -145,7 +176,11 @@ export function RpcGate({ onChange }: Props) {
             setDraft(e.target.value);
             if (!touched) setTouched(true);
           }}
-          placeholder="https://mainnet.helius-rpc.com/?api-key=…"
+          placeholder={
+            IS_DEVNET
+              ? "https://api.devnet.solana.com"
+              : "https://mainnet.helius-rpc.com/?api-key=…"
+          }
           spellCheck={false}
           className={`w-full rounded-2xl bg-[var(--color-bg)] border px-4 py-3 font-mono text-[13px] text-[var(--color-fg)] outline-none ${
             touched && !validation.ok

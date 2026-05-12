@@ -14,30 +14,30 @@ export const revalidate = 0;
 export const metadata = {
   title: "Explorer",
   description:
-    "Live state of the Equium protocol on Solana — block height, network hashrate, recent blocks, and the top-miners leaderboard.",
+    "Live state of the Teras protocol on Solana — block height, network hashrate, recent blocks, and the top-miners leaderboard.",
   openGraph: {
-    title: "Equium Explorer — live blocks, miners, hashrate",
+    title: "Teras Explorer — live blocks, miners, hashrate",
     description:
-      "Live state of the Equium protocol on Solana. Block height, top miners, recent blocks.",
+      "Live state of the Teras protocol on Solana. Block height, top miners, recent blocks.",
     url: "/explorer",
-    siteName: "Equium",
+    siteName: "Teras",
     type: "website" as const,
     images: [
       {
         url: "/explorer/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Equium Explorer",
+        alt: "Teras Explorer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image" as const,
-    site: "@EquiumEQM",
-    creator: "@EquiumEQM",
-    title: "Equium Explorer — live blocks, miners, hashrate",
+    site: "@TerasTRS",
+    creator: "@TerasTRS",
+    title: "Teras Explorer — live blocks, miners, hashrate",
     description:
-      "Live state of the Equium protocol on Solana. Block height, top miners, recent blocks.",
+      "Live state of the Teras protocol on Solana. Block height, top miners, recent blocks.",
     images: ["/explorer/opengraph-image"],
   },
   alternates: { canonical: "/explorer" },

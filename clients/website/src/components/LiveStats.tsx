@@ -7,7 +7,7 @@
 const STATS = [
   { label: "Block height", value: "9" },
   { label: "Current target", value: "0x40FF…" },
-  { label: "Epoch reward", value: "25 EQM" },
+  { label: "Epoch reward", value: "25 TRS" },
   { label: "Mineable left", value: "18,899,775" },
   { label: "Network status", value: "OPEN" },
   { label: "Empty rounds", value: "0" },

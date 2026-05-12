@@ -6,15 +6,15 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://equium.xyz"
   ),
   title: {
-    default: "Equium — GPU-mineable Solana token",
-    template: "%s · Equium",
+    default: "Teras — GPU-mineable Solana token",
+    template: "%s · Teras",
   },
   description:
-    "Bitcoin-style economics on Solana. 21M hard cap, halving forever, fair-launched via Equihash proof-of-work. Mine $EQM with your GPU — open-source miner, no install drama, no presale.",
-  applicationName: "Equium",
+    "Bitcoin-style economics on Solana. 21M hard cap, halving forever, fair-launched via Equihash proof-of-work. Mine $TRS with your GPU — open-source miner, no install drama, no presale.",
+  applicationName: "Teras",
   keywords: [
-    "Equium",
-    "$EQM",
+    "Teras",
+    "$TRS",
     "Solana",
     "GPU mining",
     "Equihash",
@@ -22,19 +22,19 @@ export const metadata: Metadata = {
     "fair launch",
     "proof of work",
   ],
-  authors: [{ name: "Equium contributors" }],
-  creator: "Equium",
-  publisher: "Equium",
+  authors: [{ name: "Teras contributors" }],
+  creator: "Teras",
+  publisher: "Teras",
   icons: {
     icon: [{ url: "/logo.png", type: "image/png" }],
     apple: [{ url: "/logo.png", type: "image/png" }],
   },
   openGraph: {
-    title: "Equium — GPU-mineable Solana token",
+    title: "Teras — GPU-mineable Solana token",
     description:
-      "Bitcoin-style economics on Solana. Mine $EQM with your GPU. No presale, no airdrop, no VC.",
+      "Bitcoin-style economics on Solana. Mine $TRS with your GPU. No presale, no airdrop, no VC.",
     url: "/",
-    siteName: "Equium",
+    siteName: "Teras",
     type: "website",
     locale: "en_US",
     images: [
@@ -42,18 +42,18 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Equium — GPU-mineable Solana token",
+        alt: "Teras — GPU-mineable Solana token",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    site: "@EquiumEQM",
-    creator: "@EquiumEQM",
-    title: "Equium — GPU-mineable Solana token",
+    site: "@TerasTRS",
+    creator: "@TerasTRS",
+    title: "Teras — GPU-mineable Solana token",
     description:
-      "Bitcoin-style economics on Solana. Mine $EQM with your GPU. No presale, no airdrop, no VC.",
+      "Bitcoin-style economics on Solana. Mine $TRS with your GPU. No presale, no airdrop, no VC.",
     images: ["/opengraph-image"],
   },
   robots: {

@@ -21,7 +21,7 @@ export function Hero() {
 
         {/* Sub */}
         <p className="mt-7 max-w-2xl mx-auto text-[17px] md:text-[19px] leading-[1.6] text-[var(--color-fg-dim)] text-balance fade-up" style={{ animationDelay: "120ms" }}>
-          Equium ($EQM) is a fair-launch token on Solana with{" "}
+          Teras ($TRS) is a fair-launch token on Solana with{" "}
           <span className="text-[var(--color-fg)]">a 21M hard cap and a halving schedule</span>.
           Supply is produced through Equihash proof-of-work — point a{" "}
           <span className="text-[var(--color-fg)]">GPU</span> at it
@@ -58,7 +58,7 @@ export function Hero() {
         {/* Trust strip — quick visual specs */}
         <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-[var(--color-border)] rounded-2xl overflow-hidden border border-[var(--color-border)] fade-up" style={{ animationDelay: "260ms" }}>
           <SpecCell label="Total supply" value="21M" accent="rose" />
-          <SpecCell label="Block reward" value="25 EQM" accent="gold" />
+          <SpecCell label="Block reward" value="25 TRS" accent="gold" />
           <SpecCell label="Block time" value="~1 min" accent="mint" />
           <SpecCell label="Halving" value="378k blocks" accent="teal" />
         </div>
@@ -84,7 +84,7 @@ function MintPill({ mint }: { mint: string }) {
       className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[var(--color-border-bright)] bg-[var(--color-panel)] hover:bg-[var(--color-panel-2)] transition-colors"
     >
       <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--color-fg-dim)] font-semibold">
-        $EQM mint
+        $TRS mint
       </span>
       <span className="font-mono text-[12.5px] text-[var(--color-teal)] font-semibold">
         {short}

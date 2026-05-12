@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const RELEASES_BASE =
-  "https://github.com/HannaPrints/equium/releases/latest/download";
+  "https://github.com/FlipZ3ro/TerasMine/releases/latest/download";
 
 type Platform = "macos-arm64" | "macos-x64" | "windows" | "linux" | "unknown";
 
@@ -35,19 +35,19 @@ export function DownloadButtons() {
         return {
           label: "Download for macOS",
           tag: "Apple Silicon · .dmg",
-          href: `${RELEASES_BASE}/Equium-Miner.dmg`,
+          href: `${RELEASES_BASE}/Teras-Miner.dmg`,
         };
       case "windows":
         return {
           label: "Download for Windows",
           tag: "Windows 10/11 · .msi",
-          href: `${RELEASES_BASE}/Equium-Miner.msi`,
+          href: `${RELEASES_BASE}/Teras-Miner.msi`,
         };
       case "linux":
         return {
           label: "Download for Linux",
           tag: "x86_64 · .AppImage",
-          href: `${RELEASES_BASE}/Equium-Miner.AppImage`,
+          href: `${RELEASES_BASE}/Teras-Miner.AppImage`,
         };
       default:
         return null;
@@ -78,14 +78,14 @@ export function DownloadButtons() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <PlatformLink
           label="macOS · Apple Silicon"
-          file="Equium-Miner-aarch64.dmg"
+          file="Teras-Miner-aarch64.dmg"
         />
         <PlatformLink
           label="macOS · Intel"
-          file="Equium-Miner-x64.dmg"
+          file="Teras-Miner-x64.dmg"
         />
-        <PlatformLink label="Windows · x64" file="Equium-Miner.msi" />
-        <PlatformLink label="Linux · AppImage" file="Equium-Miner.AppImage" />
+        <PlatformLink label="Windows · x64" file="Teras-Miner.msi" />
+        <PlatformLink label="Linux · AppImage" file="Teras-Miner.AppImage" />
       </div>
 
       <p className="text-[12px] font-mono text-[var(--color-fg-dim)] uppercase tracking-[0.15em]">

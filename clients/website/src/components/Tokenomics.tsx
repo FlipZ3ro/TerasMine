@@ -22,7 +22,7 @@ export function Tokenomics() {
               <div className="text-[60px] md:text-[80px] font-black tracking-[-0.035em] leading-none mb-5">
                 21,000,000
                 <span className="text-[24px] text-[var(--color-fg-dim)] ml-3 font-normal">
-                  EQM
+                  TRS
                 </span>
               </div>
 
@@ -65,10 +65,10 @@ export function Tokenomics() {
             {/* Mini halving table */}
             <div className="space-y-2 font-mono text-[13px]">
               {[
-                { era: "Era 1", reward: "25 EQM", year: "Year 0" },
-                { era: "Era 2", reward: "12.5 EQM", year: "Year ~0.7" },
-                { era: "Era 3", reward: "6.25 EQM", year: "Year ~1.4" },
-                { era: "Era 4", reward: "3.125 EQM", year: "Year ~2.1" },
+                { era: "Era 1", reward: "25 TRS", year: "Year 0" },
+                { era: "Era 2", reward: "12.5 TRS", year: "Year ~0.7" },
+                { era: "Era 3", reward: "6.25 TRS", year: "Year ~1.4" },
+                { era: "Era 4", reward: "3.125 TRS", year: "Year ~2.1" },
                 { era: "…", reward: "→ 0", year: "asymptotic", dim: true },
               ].map((row) => (
                 <div
@@ -92,7 +92,7 @@ export function Tokenomics() {
           {/* Small property cards */}
           <Prop
             title="Cap enforced on-chain."
-            body="Mint authority is revoked at launch, so no future inflation is possible. This is enforced at the SPL Token program level, not by Equium's own program logic."
+            body="Mint authority is revoked at launch, so no future inflation is possible. This is enforced at the SPL Token program level, not by Teras's own program logic."
           />
           <Prop
             title="No team allocation."

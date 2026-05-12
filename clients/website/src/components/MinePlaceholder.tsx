@@ -21,14 +21,14 @@ export function MinePlaceholder() {
 
         <p className="mt-8 text-[18px] leading-[1.55] text-[var(--color-fg-dim)] text-balance">
           We're wiring the WASM Equihash solver into the site so you can mine
-          $EQM with one click. Generate a wallet, click Start, earn. No install,
+          $TRS with one click. Generate a wallet, click Start, earn. No install,
           works on phones too.
         </p>
 
         <p className="mt-6 text-[15px] leading-[1.6] text-[var(--color-fg-dim)] max-w-xl mx-auto">
           In the meantime, the GPU miner is fully working — cross-platform
           via wgpu, no CUDA install, no admin rights. Build it, point it at
-          mainnet, mine real $EQM.
+          mainnet, mine real $TRS.
         </p>
 
         <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">

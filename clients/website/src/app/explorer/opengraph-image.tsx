@@ -3,7 +3,7 @@ import { fetchState, fetchLeaderboard } from "@/lib/rpc";
 
 export const runtime = "nodejs";
 export const revalidate = 60;
-export const alt = "Equium Explorer — live blocks and miners";
+export const alt = "Teras Explorer — live blocks and miners";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -68,7 +68,7 @@ export default async function OpenGraph() {
               E
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ fontSize: 28, fontWeight: 900 }}>Equium</div>
+              <div style={{ fontSize: 28, fontWeight: 900 }}>Teras</div>
               <div
                 style={{
                   fontSize: 13,
@@ -78,7 +78,7 @@ export default async function OpenGraph() {
                   marginTop: 2,
                 }}
               >
-                $EQM · EXPLORER
+                $TRS · EXPLORER
               </div>
             </div>
           </div>
@@ -278,7 +278,7 @@ function short(s: string): string {
 
 function formatMined(base: number): string {
   const eqm = base / 1_000_000;
-  if (eqm < 1000) return `${eqm.toFixed(0)} EQM`;
-  if (eqm < 1_000_000) return `${(eqm / 1000).toFixed(1)}k EQM`;
-  return `${(eqm / 1_000_000).toFixed(2)}M EQM`;
+  if (eqm < 1000) return `${eqm.toFixed(0)} TRS`;
+  if (eqm < 1_000_000) return `${(eqm / 1000).toFixed(1)}k TRS`;
+  return `${(eqm / 1_000_000).toFixed(2)}M TRS`;
 }

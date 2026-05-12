@@ -119,7 +119,7 @@ export function SetupWizard() {
               <p className="text-[15px] text-[var(--color-fg-dim)]">
                 Write this down. Save it in your password manager.{" "}
                 <span className="text-[var(--color-rose)] font-semibold">
-                  If you lose it, your $EQM is gone.
+                  If you lose it, your $TRS is gone.
                 </span>
               </p>
             </div>
@@ -135,7 +135,7 @@ export function SetupWizard() {
               />
               <span className="text-[14px] text-[var(--color-fg-soft)]">
                 I've saved my secret key somewhere safe. I understand that
-                Equium can't recover it for me.
+                Teras can't recover it for me.
               </span>
             </label>
 

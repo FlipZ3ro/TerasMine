@@ -13,9 +13,9 @@ import { MAINNET_MINT } from "@/lib/constants";
 import { MintCard } from "@/components/docs/MintCard";
 
 export const metadata = {
-  title: "Tokenomics · Equium docs",
+  title: "Tokenomics · Teras docs",
   description:
-    "Equium's supply schedule, premine allocation, halving curve, and how the 21M cap is enforced on-chain.",
+    "Teras's supply schedule, premine allocation, halving curve, and how the 21M cap is enforced on-chain.",
 };
 
 export default function Page() {
@@ -24,18 +24,18 @@ export default function Page() {
       <DocTitle
         kicker="Tokenomics"
         title="Supply, schedule, and structure."
-        lede="Equium has a fixed 21,000,000 token supply, split 10/90 between a premine and the mineable pool. The mineable portion is released via a Bitcoin-style halving curve. The cap is enforced at the SPL Token level by revoking mint authority before launch."
+        lede="Teras has a fixed 21,000,000 token supply, split 10/90 between a premine and the mineable pool. The mineable portion is released via a Bitcoin-style halving curve. The cap is enforced at the SPL Token level by revoking mint authority before launch."
       />
 
       <H2 id="mint-address">Mint address</H2>
       <P>
-        The official EQM token mint on Solana mainnet is below. Verify this
-        before buying on any DEX — anyone can create a token called &quot;EQM&quot;
+        The official TRS token mint on Solana mainnet is below. Verify this
+        before buying on any DEX — anyone can create a token called &quot;TRS&quot;
         and a mismatched address is the most reliable way to spot a fake.
       </P>
       <MintCard mint={MAINNET_MINT} />
       <Callout tone="info" title="Verify before buying">
-        Anyone can deploy a token called &quot;EQM&quot; on Solana. The address
+        Anyone can deploy a token called &quot;TRS&quot; on Solana. The address
         above is the only mint that ever participates in this program. Always
         check the mint address (not just the ticker) before swapping on any
         DEX.
@@ -45,8 +45,8 @@ export default function Page() {
       <Table
         columns={["Allocation", "Amount", "Share", "Purpose"]}
         rows={[
-          ["Mineable pool", "18,900,000 EQM", "90%", "Distributed via proof-of-work, 25 EQM per block, halving every 378k blocks."],
-          ["Premine", "2,100,000 EQM", "10%", "Reserved for DEX liquidity provisioning and operational expenses. No founder allocation, no team vesting."],
+          ["Mineable pool", "18,900,000 TRS", "90%", "Distributed via proof-of-work, 25 TRS per block, halving every 378k blocks."],
+          ["Premine", "2,100,000 TRS", "10%", "Reserved for DEX liquidity provisioning and operational expenses. No founder allocation, no team vesting."],
         ]}
       />
 
@@ -60,12 +60,12 @@ export default function Page() {
       <Table
         columns={["Era", "Reward", "Era supply", "Cumulative"]}
         rows={[
-          ["1", "25.00 EQM", "9,450,000", "9,450,000"],
-          ["2", "12.50 EQM", "4,725,000", "14,175,000"],
-          ["3", "6.25 EQM", "2,362,500", "16,537,500"],
-          ["4", "3.125 EQM", "1,181,250", "17,718,750"],
-          ["5", "1.5625 EQM", "590,625", "18,309,375"],
-          ["6", "0.78 EQM", "295,313", "18,604,688"],
+          ["1", "25.00 TRS", "9,450,000", "9,450,000"],
+          ["2", "12.50 TRS", "4,725,000", "14,175,000"],
+          ["3", "6.25 TRS", "2,362,500", "16,537,500"],
+          ["4", "3.125 TRS", "1,181,250", "17,718,750"],
+          ["5", "1.5625 TRS", "590,625", "18,309,375"],
+          ["6", "0.78 TRS", "295,313", "18,604,688"],
           ["…", "…", "…", "→ 18,900,000"],
         ]}
       />
@@ -90,20 +90,20 @@ export default function Page() {
         <li>
           <strong>Vault-bound transfers.</strong> The on-chain program can
           only move tokens out of its vault, not produce new ones. Once the
-          vault is drained, no further EQM exists.
+          vault is drained, no further TRS exists.
         </li>
         <li>
           <strong>Revoked mint authority.</strong> Before launch, mint
           authority on the SPL Token is set to <Code>None</Code>. This is
           enforced by the Solana runtime — no Solana account, including
-          Equium's own program, can mint additional tokens after that point.
+          Teras's own program, can mint additional tokens after that point.
         </li>
       </UL>
 
       <H3>Empty rounds reduce float</H3>
       <P>
         If a round closes without a winning solution (rare, but possible
-        during low-hashrate periods), its 25-EQM reward stays in the vault
+        during low-hashrate periods), its 25-TRS reward stays in the vault
         permanently. The vault balance never recovers; the rest of the
         schedule continues from where it left off. So real circulating
         supply tracks slightly below the theoretical maximum.
@@ -127,18 +127,18 @@ export default function Page() {
 
       <H2 id="market-mechanics">Market mechanics</H2>
       <P>
-        Equium is not designed to be a yield product. The economic model is
+        Teras is not designed to be a yield product. The economic model is
         deliberately simple:
       </P>
       <UL>
         <li>
-          <strong>Supply schedule is fixed.</strong> 25 EQM enters the
+          <strong>Supply schedule is fixed.</strong> 25 TRS enters the
           mineable supply each block (in expectation), halving over time.
           Nothing on the protocol side dynamically responds to market
           conditions.
         </li>
         <li>
-          <strong>Demand drives price.</strong> Whatever EQM is worth in SOL
+          <strong>Demand drives price.</strong> Whatever TRS is worth in SOL
           terms is decided on open markets. The protocol takes no fee, runs
           no treasury, and burns nothing.
         </li>

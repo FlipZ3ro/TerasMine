@@ -15,7 +15,7 @@ import {
   fetchConfig,
   hashUnderTarget,
   submitAdvanceEmptyRound,
-  type EquiumConfig,
+  type TerasConfig,
 } from "./program";
 import { WebGPULeaves } from "./webgpu-leaves";
 import { WebGPUWagner } from "./webgpu-wagner";
@@ -24,7 +24,7 @@ export type SolverTier = "fullgpu" | "hybrid" | "cpu";
 
 export interface MinerCallbacks {
   log: (level: "info" | "ok" | "err", msg: string) => void;
-  onConfig: (cfg: EquiumConfig) => void;
+  onConfig: (cfg: TerasConfig) => void;
   onAttempt: (info: {
     tryNum: number;
     aboveTarget: boolean;
@@ -94,7 +94,7 @@ export function startMiner(opts: MinerOptions): MinerHandle {
   let tokenProgramCache: PublicKey | null = null;
   let cumulativeNonces = 0;
   let tryInRound = 0;
-  let currentConfig: EquiumConfig | null = null;
+  let currentConfig: TerasConfig | null = null;
   let submitting = false;
   const startedAt = Date.now();
 
@@ -240,7 +240,7 @@ export function startMiner(opts: MinerOptions): MinerHandle {
    *   - Worker-only: worker does both leaves and Wagner via the legacy
    *     `solve_block` WASM export. Used when WebGPU isn't available.
    */
-  const dispatchTo = (slot: SolverSlot, cfg: EquiumConfig) => {
+  const dispatchTo = (slot: SolverSlot, cfg: TerasConfig) => {
     if (stopped) return;
     slot.busy = true;
 
@@ -356,7 +356,7 @@ export function startMiner(opts: MinerOptions): MinerHandle {
         });
         cb.log(
           "ok",
-          `mined block ${cfg.blockHeight.toString()} (+${formatBase(cfg.currentEpochReward)} EQM)`
+          `mined block ${cfg.blockHeight.toString()} (+${formatBase(cfg.currentEpochReward)} TRS)`
         );
       } catch (e: any) {
         const msg = String(e?.message ?? e);
@@ -445,7 +445,7 @@ export function startMiner(opts: MinerOptions): MinerHandle {
    * false otherwise (above-target races, submission errors, tx lost).
    */
   const submitCandidate = async (
-    cfg: EquiumConfig,
+    cfg: TerasConfig,
     nonce: Uint8Array,
     solnIndices: Uint8Array
   ): Promise<boolean> => {
@@ -486,7 +486,7 @@ export function startMiner(opts: MinerOptions): MinerHandle {
       });
       cb.log(
         "ok",
-        `mined block ${cfg.blockHeight.toString()} (+${formatBase(cfg.currentEpochReward)} EQM)`
+        `mined block ${cfg.blockHeight.toString()} (+${formatBase(cfg.currentEpochReward)} TRS)`
       );
       return true;
     } catch (e: any) {
@@ -632,7 +632,7 @@ export function startMiner(opts: MinerOptions): MinerHandle {
           tryInRound = 0;
           cb.log(
             "info",
-            `round #${cfg.blockHeight.toString()} open · first valid solution wins ${formatBase(cfg.currentEpochReward)} EQM`
+            `round #${cfg.blockHeight.toString()} open · first valid solution wins ${formatBase(cfg.currentEpochReward)} TRS`
           );
         }
 
@@ -776,7 +776,7 @@ function buildInputBlock(
   height: bigint
 ): Uint8Array {
   const out = new Uint8Array(81);
-  out.set(new TextEncoder().encode("Equium-v1"), 0);
+  out.set(new TextEncoder().encode("Teras-v1"), 0);
   out.set(challenge, 9);
   out.set(miner, 41);
   const heightLe = new Uint8Array(8);

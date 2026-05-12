@@ -13,9 +13,9 @@ import {
 } from "@/components/docs/DocsPrimitives";
 
 export const metadata = {
-  title: "Getting started · Equium docs",
+  title: "Getting started · Teras docs",
   description:
-    "Set up the Equium browser miner or desktop app: generate a wallet, fund it with SOL, and start producing blocks.",
+    "Set up the Teras browser miner or desktop app: generate a wallet, fund it with SOL, and start producing blocks.",
 };
 
 export default function Page() {
@@ -24,7 +24,7 @@ export default function Page() {
       <DocTitle
         kicker="Getting started"
         title="From zero to mining."
-        lede="Equium has two reference miners: a browser-based one at equium.xyz/mine and a native desktop app. Both produce identical on-chain transactions; the desktop app is faster because it runs natively."
+        lede="Teras has two reference miners: a browser-based one at equium.xyz/mine and a native desktop app. Both produce identical on-chain transactions; the desktop app is faster because it runs natively."
       />
 
       <H2 id="prerequisites">Prerequisites</H2>
@@ -74,7 +74,7 @@ export default function Page() {
         lose it.
       </P>
       <Callout tone="warn" title="Write down your secret key">
-        Equium does not run a custody service. There is no password reset, no
+        Teras does not run a custody service. There is no password reset, no
         recovery email, and no support channel that can restore access. The
         backup screen exists for a reason; copy the secret to a password
         manager or paper before continuing.
@@ -110,7 +110,7 @@ export default function Page() {
           attempts in the Activity log.
         </li>
         <li>
-          Each successful block credits 25 EQM to your wallet directly. You
+          Each successful block credits 25 TRS to your wallet directly. You
           can stop and resume at any time.
         </li>
       </OL>
@@ -142,10 +142,10 @@ export default function Page() {
 
       <H2 id="sending-tokens">Sending tokens</H2>
       <P>
-        Both wallets include a Send action that supports SOL and EQM. EQM
+        Both wallets include a Send action that supports SOL and TRS. TRS
         transfers use SPL <Code>transferChecked</Code>, so they work whether
         the mint is classic SPL or Token-2022 — the token program is detected
-        at send time. If the recipient has never held EQM, the sender pays a
+        at send time. If the recipient has never held TRS, the sender pays a
         small one-time SOL fee (~0.002 SOL) to create their associated token
         account.
       </P>
@@ -187,18 +187,18 @@ export default function Page() {
       <P>
         The full miner stack is open source at{" "}
         <a
-          href="https://github.com/HannaPrints/equium"
+          href="https://github.com/FlipZ3ro/TerasMine"
           target="_blank"
           rel="noreferrer noopener"
           className="text-[var(--color-rose)] hover:underline"
         >
-          github.com/HannaPrints/equium
+          github.com/FlipZ3ro/TerasMine
         </a>
         . The GPU miner is the recommended setup — cross-platform via{" "}
         <Code>wgpu</Code> (Metal / Vulkan / DX12), no CUDA or driver
         install needed:
       </P>
-      <Pre>{`git clone https://github.com/HannaPrints/equium
+      <Pre>{`git clone https://github.com/FlipZ3ro/TerasMine
 cd equium
 cargo build --release -p equium-gpu-miner
 

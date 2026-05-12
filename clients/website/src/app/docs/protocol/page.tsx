@@ -12,9 +12,9 @@ import {
 } from "@/components/docs/DocsPrimitives";
 
 export const metadata = {
-  title: "Protocol · Equium docs",
+  title: "Protocol · Teras docs",
   description:
-    "Equium's proof-of-work protocol: Equihash 96,5, block rounds, difficulty retargeting, halving, and the on-chain program.",
+    "Teras's proof-of-work protocol: Equihash 96,5, block rounds, difficulty retargeting, halving, and the on-chain program.",
 };
 
 export default function Page() {
@@ -23,7 +23,7 @@ export default function Page() {
       <DocTitle
         kicker="Protocol"
         title="How the chain works."
-        lede="Equium is a single Solana program that runs a proof-of-work round every minute or so. Miners race to find an Equihash 96,5 solution whose hash falls under the current difficulty target. The first valid solution closes the round and mints 25 EQM to the winner."
+        lede="Teras is a single Solana program that runs a proof-of-work round every minute or so. Miners race to find an Equihash 96,5 solution whose hash falls under the current difficulty target. The first valid solution closes the round and mints 25 TRS to the winner."
       />
 
       <H2 id="round-lifecycle">Round lifecycle</H2>
@@ -82,8 +82,8 @@ export default function Page() {
         deterministically from the round state and the miner's pubkey:
       </P>
       <Pre>{`offset  len  field
-0       9    b"Equium-v1"           personalization
-9       32   current_challenge      from EquiumConfig
+0       9    b"Teras-v1"           personalization
+9       32   current_challenge      from TerasConfig
 41      32   miner_pubkey
 73      8    block_height (LE u64)`}</Pre>
       <P>
@@ -97,7 +97,7 @@ export default function Page() {
       <H2 id="target-and-retarget">Target &amp; retargeting</H2>
       <P>
         The current target is a 32-byte big-endian unsigned integer stored in{" "}
-        <Code>EquiumConfig.current_target</Code>. A solution wins if{" "}
+        <Code>TerasConfig.current_target</Code>. A solution wins if{" "}
         <Code>sha256(soln_indices || I-block) &lt; target</Code> when both are
         interpreted as 256-bit big-endian numbers. Lower target means harder.
       </P>
@@ -117,17 +117,17 @@ export default function Page() {
 
       <H2 id="emission">Emission schedule</H2>
       <P>
-        Block reward starts at 25 EQM per block and halves every 378,000
+        Block reward starts at 25 TRS per block and halves every 378,000
         blocks. At a one-minute target, that's roughly one halving every 8.6
         months. The first four eras:
       </P>
       <Table
         columns={["Era", "Reward / block", "Approx. start", "Cumulative supply"]}
         rows={[
-          [<Code key="e1">Era 1</Code>, "25 EQM", "Genesis", "0 → 9,450,000"],
-          [<Code key="e2">Era 2</Code>, "12.5 EQM", "~Month 9", "9,450,000 → 14,175,000"],
-          [<Code key="e3">Era 3</Code>, "6.25 EQM", "~Year 1.7", "14,175,000 → 16,537,500"],
-          [<Code key="e4">Era 4</Code>, "3.125 EQM", "~Year 2.6", "16,537,500 → 17,718,750"],
+          [<Code key="e1">Era 1</Code>, "25 TRS", "Genesis", "0 → 9,450,000"],
+          [<Code key="e2">Era 2</Code>, "12.5 TRS", "~Month 9", "9,450,000 → 14,175,000"],
+          [<Code key="e3">Era 3</Code>, "6.25 TRS", "~Year 1.7", "14,175,000 → 16,537,500"],
+          [<Code key="e4">Era 4</Code>, "3.125 TRS", "~Year 2.6", "16,537,500 → 17,718,750"],
         ]}
       />
       <P>
@@ -145,7 +145,7 @@ export default function Page() {
         columns={["PDA", "Seeds", "Purpose"]}
         rows={[
           [
-            <Code key="config">EquiumConfig</Code>,
+            <Code key="config">TerasConfig</Code>,
             <Code key="cs">[&quot;equium-config&quot;]</Code>,
             "Round state, target, equihash params, halving counters, last winner.",
           ],
@@ -232,7 +232,7 @@ export default function Page() {
         path, with a three-tier fallback (Full-GPU → Hybrid → CPU)
         per browser capability. Source at{" "}
         <a
-          href="https://github.com/HannaPrints/equium/tree/master/clients/gpu-miner"
+          href="https://github.com/FlipZ3ro/TerasMine/tree/master/clients/gpu-miner"
           target="_blank"
           rel="noreferrer noopener"
           className="text-[var(--color-rose)] hover:underline"

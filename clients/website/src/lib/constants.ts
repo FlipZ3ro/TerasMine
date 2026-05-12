@@ -2,9 +2,10 @@
 // changes; the value here is what the website displays in the Token info
 // card and what users verify before buying on a DEX.
 
-export const MAINNET_MINT = "1MhvZzEe8gQ8Rb9CrT3Dn26Gkn9QRErzLMGkkTwveqm";
+// TERAS (TRS) — Solana devnet
+export const MAINNET_MINT = "342RPqzXorf5qv6pyG5oCnaLpazBfbVwaWpumYXipfpo";
 
-export const PROGRAM_ID = "ZKGMUfxiRCXFPnqz9zgqAnuqJy15jk7fKbR4o6FuEQM";
+export const PROGRAM_ID = "GqTBnFL4Pyhsa74yp3VihzhCAHb2ib3suYJzLBj3kDFE";
 
 export const TOTAL_SUPPLY = "21,000,000";
 export const PREMINE_PCT = 10;

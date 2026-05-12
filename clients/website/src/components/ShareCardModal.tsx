@@ -85,10 +85,10 @@ export function ShareCardModal({ onClose, pubkey, stats }: Props) {
 
   const tweet = () => {
     const text = encodeURIComponent(
-      `Mining $EQM on @EquiumEQM 🚀\n\n` +
+      `Mining $TRS on @TerasTRS 🚀\n\n` +
         `⛏ Hashrate: ${formatHashrate(stats.hashrate)}\n` +
         `📦 Blocks: ${stats.blocks}\n` +
-        `💰 Earned: ${formatEqm(stats.earnedBase)} EQM\n\n` +
+        `💰 Earned: ${formatEqm(stats.earnedBase)} TRS\n\n` +
         `Mine in your browser — fair-launched, CPU-only, on Solana.`
     );
     window.open(
@@ -309,7 +309,7 @@ const ShareCard = ({
                   lineHeight: 1,
                 }}
               >
-                Equium
+                Teras
               </div>
               <div
                 style={{
@@ -321,7 +321,7 @@ const ShareCard = ({
                   marginTop: 4,
                 }}
               >
-                $EQM · SOLANA
+                $TRS · SOLANA
               </div>
             </div>
           </div>
@@ -368,7 +368,7 @@ const ShareCard = ({
               marginBottom: 16,
             }}
           >
-            — I'm mining $EQM —
+            — I'm mining $TRS —
           </div>
           <div
             style={{
@@ -417,7 +417,7 @@ const ShareCard = ({
           />
           <StatBlock
             label="Earned"
-            value={`${formatEqm(stats.earnedBase)} EQM`}
+            value={`${formatEqm(stats.earnedBase)} TRS`}
             accent="#6ee7b7"
           />
           <StatBlock

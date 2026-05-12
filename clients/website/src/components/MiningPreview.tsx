@@ -56,17 +56,17 @@ export function MiningPreview() {
               <div className="text-[12px] leading-[1.7] font-mono p-5 overflow-hidden">
                 <TermLog>equium-gpu-miner online</TermLog>
                 <TermLog>{"  GPU      "}<Teal>Apple M2 Pro (Metal)</Teal></TermLog>
-                <TermLog>{"  miner    "}<Teal>AgbS…AEQM</Teal></TermLog>
-                <TermLog>{"  program  "}<Teal>ZKGM…uEQM</Teal></TermLog>
+                <TermLog>{"  miner    "}<Teal>AgbS…ATRS</Teal></TermLog>
+                <TermLog>{"  program  "}<Teal>ZKGM…uTRS</Teal></TermLog>
                 <div className="h-3" />
-                <TermLog><Bold>round #18</Bold>{"   reward 25 EQM   target 0x40ffff…"}</TermLog>
+                <TermLog><Bold>round #18</Bold>{"   reward 25 TRS   target 0x40ffff…"}</TermLog>
                 <TermLog>{"  · try #1   "}<Dim>above target</Dim>{"   84ms    "}<Gold>11.9 H/s</Gold></TermLog>
                 <TermLog>{"  · try #2   "}<Dim>above target</Dim>{"   78ms    "}<Gold>12.8 H/s</Gold></TermLog>
                 <TermLog>{"  · try #3   "}<Dim>above target</Dim>{"   81ms    "}<Gold>12.3 H/s</Gold></TermLog>
-                <TermLog>{"  "}<Sage>✓ MINED!</Sage>{"   "}<Bold>+25 EQM</Bold>{"   try #4   "}<Gold>12.4 H/s</Gold></TermLog>
+                <TermLog>{"  "}<Sage>✓ MINED!</Sage>{"   "}<Bold>+25 TRS</Bold>{"   try #4   "}<Gold>12.4 H/s</Gold></TermLog>
                 <TermLog>{"    "}<Dim>sig YrgmXW…AvNCGY</Dim></TermLog>
                 <div className="h-3" />
-                <TermLog><Dim>total mined</Dim>{"  "}<Bold>25 EQM</Bold>{"  ·  "}<Dim>blocks</Dim>{"  "}<Bold>1</Bold>{"  ·  "}<Dim>uptime</Dim>{"  "}<Bold>0:08</Bold></TermLog>
+                <TermLog><Dim>total mined</Dim>{"  "}<Bold>25 TRS</Bold>{"  ·  "}<Dim>blocks</Dim>{"  "}<Bold>1</Bold>{"  ·  "}<Dim>uptime</Dim>{"  "}<Bold>0:08</Bold></TermLog>
               </div>
             </div>
           </div>

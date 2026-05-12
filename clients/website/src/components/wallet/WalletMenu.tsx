@@ -98,7 +98,7 @@ export function WalletMenu({ onSendClick }: { onSendClick?: () => void }) {
             )}
 
             <div className="text-[11px] text-[var(--color-fg-faint)] mb-3 leading-relaxed">
-              Treat this key like cash. Anyone with it controls your $EQM.
+              Treat this key like cash. Anyone with it controls your $TRS.
             </div>
 
             <div className="pt-3 border-t border-[var(--color-border)] flex gap-2">

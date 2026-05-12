@@ -27,7 +27,7 @@ export const [VAULT_PDA] = PublicKey.findProgramAddressSync(
   PROGRAM_ID
 );
 
-export interface EquiumConfig {
+export interface TerasConfig {
   mint: PublicKey;
   mineableVault: PublicKey;
   configBump: number;
@@ -72,7 +72,7 @@ export function getProgramAnchorlike(
 
 export async function fetchConfig(
   program: Program<any>
-): Promise<EquiumConfig | null> {
+): Promise<TerasConfig | null> {
   try {
     const raw: any = await (program.account as any).equiumConfig.fetch(CONFIG_PDA);
     return {

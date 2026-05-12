@@ -10,7 +10,7 @@ import {
 import { Connection, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { getAccount, getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { useWallet } from "@/lib/wallet-context";
-import { detectTokenProgram, fetchConfig, getProgramAnchorlike, type EquiumConfig } from "@/lib/program";
+import { detectTokenProgram, fetchConfig, getProgramAnchorlike, type TerasConfig } from "@/lib/program";
 import { startMiner, type MinerHandle } from "@/lib/miner-engine";
 import { RPC_URL } from "@/lib/rpc";
 import { ShareCardModal } from "./ShareCardModal";
@@ -57,7 +57,7 @@ export function MineDashboard() {
     [connection, pubkey?.toBase58()]
   );
 
-  const [config, setConfig] = useState<EquiumConfig | null>(null);
+  const [config, setConfig] = useState<TerasConfig | null>(null);
   const [solBalance, setSolBalance] = useState<number | null>(null);
   const cpuCount = useCpuCount();
   const [workerCount, setWorkerCount] = useWorkerCount(cpuCount);
@@ -205,7 +205,7 @@ export function MineDashboard() {
             Browser miner · Mainnet
           </div>
           <h1 className="text-[44px] md:text-[60px] font-black tracking-[-0.03em] leading-[1]">
-            Mine $EQM
+            Mine $TRS
           </h1>
           <p className="mt-2 text-[15px] text-[var(--color-fg-dim)] max-w-xl">
             Press start. Your machine solves Equihash and earns block rewards.
@@ -389,7 +389,7 @@ function WalletPanel({
           </div>
           <div>
             <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--color-rose)] mb-0.5 font-semibold">
-              EQM
+              TRS
             </div>
             <div className="text-[24px] font-bold text-[var(--color-rose)]">
               {formatEqm(eqmBalance)}
@@ -451,7 +451,7 @@ function LiveStats({
   stats: SessionStats;
   running: boolean;
   status: string;
-  config: EquiumConfig | null;
+  config: TerasConfig | null;
   tier: { tier: "fullgpu" | "hybrid" | "cpu"; adapter: string } | null;
 }) {
   const tierLabel = tier
@@ -483,7 +483,7 @@ function LiveStats({
       />
       <BigStat
         label="Earned"
-        value={`${formatEqm(stats.earnedBase)} EQM`}
+        value={`${formatEqm(stats.earnedBase)} TRS`}
         accent="mint"
       />
       <BigStat

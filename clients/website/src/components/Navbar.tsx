@@ -12,8 +12,8 @@ const LINKS = [
 ];
 
 const SOCIAL = [
-  { href: "https://x.com/EquiumEQM", label: "X" },
-  { href: "https://github.com/HannaPrints/equium", label: "GitHub" },
+  { href: "https://x.com/TerasTRS", label: "X" },
+  { href: "https://github.com/FlipZ3ro/TerasMine", label: "GitHub" },
 ];
 
 export function Navbar() {
@@ -40,7 +40,7 @@ export function Navbar() {
           <Link
             href="/"
             className="flex items-center gap-2.5 pl-3 pr-4 py-1 rounded-full hover:bg-white/[0.03] transition-colors group"
-            aria-label="Equium home"
+            aria-label="Teras home"
           >
             <Image
               src="/logo.png"
@@ -51,10 +51,10 @@ export function Navbar() {
               priority
             />
             <span className="text-[15px] font-bold tracking-tight">
-              Equium
+              Teras
             </span>
             <span className="hidden sm:inline text-[11px] font-mono text-[var(--color-rose)] tracking-wider font-semibold pl-1">
-              $EQM
+              $TRS
             </span>
           </Link>
 

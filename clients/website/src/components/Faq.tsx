@@ -5,8 +5,8 @@ import { SectionHeader } from "./HowItWorks";
 
 const ITEMS = [
   {
-    q: "Will I make money mining EQM?",
-    a: "Maybe, maybe not. Equium is an experiment in fair-launch distribution rather than a yield product. The protocol issues 25 EQM per block to whoever submits the first valid solution, but the market value of those tokens is determined by demand on the open market and is not guaranteed.",
+    q: "Will I make money mining TRS?",
+    a: "Maybe, maybe not. Teras is an experiment in fair-launch distribution rather than a yield product. The protocol issues 25 TRS per block to whoever submits the first valid solution, but the market value of those tokens is determined by demand on the open market and is not guaranteed.",
   },
   {
     q: "Do I need a beefy GPU?",
@@ -22,15 +22,15 @@ const ITEMS = [
   },
   {
     q: "Is the supply really capped at 21M?",
-    a: "Yes. Mint authority is revoked at the SPL Token level before the public launch. After that, no additional EQM can ever be created by anyone — the cap is enforced by the runtime, not by promises in protocol code.",
+    a: "Yes. Mint authority is revoked at the SPL Token level before the public launch. After that, no additional TRS can ever be created by anyone — the cap is enforced by the runtime, not by promises in protocol code.",
   },
   {
     q: "Where is the source code?",
-    a: "The full protocol, miners, and website are open source under Apache-2.0 at github.com/HannaPrints/equium. The on-chain program is roughly 1,000 lines of Rust. You can audit it, fork it, or run your own miner against it.",
+    a: "The full protocol, miners, and website are open source under Apache-2.0 at github.com/FlipZ3ro/TerasMine. The on-chain program is roughly 1,000 lines of Rust. You can audit it, fork it, or run your own miner against it.",
   },
   {
     q: "When does mainnet launch?",
-    a: "Mainnet is live. The program is deployed at ZKGMUfxiRCXFPnqz9zgqAnuqJy15jk7fKbR4o6FuEQM and the EQM mint is 1MhvZzEe8gQ8Rb9CrT3Dn26Gkn9QRErzLMGkkTwveqm. Follow @EquiumEQM for protocol updates.",
+    a: "Mainnet is live. The program is deployed at GqTBnFL4Pyhsa74yp3VihzhCAHb2ib3suYJzLBj3kDFE and the TRS mint is 342RPqzXorf5qv6pyG5oCnaLpazBfbVwaWpumYXipfpo. Follow @TerasTRS for protocol updates.",
   },
 ];
 

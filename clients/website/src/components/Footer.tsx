@@ -17,10 +17,10 @@ export function Footer() {
               />
               <div>
                 <div className="text-[20px] font-bold tracking-tight">
-                  Equium
+                  Teras
                 </div>
                 <div className="text-[11px] font-mono text-[var(--color-rose)] tracking-wider font-semibold">
-                  $EQM · Solana
+                  $TRS · Solana
                 </div>
               </div>
             </Link>
@@ -42,25 +42,25 @@ export function Footer() {
           <FooterCol
             title="Build"
             items={[
-              { label: "GitHub", href: "https://github.com/HannaPrints/equium" },
+              { label: "GitHub", href: "https://github.com/FlipZ3ro/TerasMine" },
               {
                 label: "GPU miner",
-                href: "https://github.com/HannaPrints/equium/tree/master/clients/gpu-miner",
+                href: "https://github.com/FlipZ3ro/TerasMine/tree/master/clients/gpu-miner",
               },
               {
                 label: "Contributing",
-                href: "https://github.com/HannaPrints/equium/blob/master/CONTRIBUTING.md",
+                href: "https://github.com/FlipZ3ro/TerasMine/blob/master/CONTRIBUTING.md",
               },
-              { label: "License", href: "https://github.com/HannaPrints/equium/blob/master/LICENSE" },
+              { label: "License", href: "https://github.com/FlipZ3ro/TerasMine/blob/master/LICENSE" },
             ]}
           />
           <FooterCol
             title="Network"
             items={[
-              { label: "X / Twitter", href: "https://x.com/EquiumEQM" },
+              { label: "X / Twitter", href: "https://x.com/TerasTRS" },
               {
                 label: "Solscan",
-                href: "https://solscan.io/account/ZKGMUfxiRCXFPnqz9zgqAnuqJy15jk7fKbR4o6FuEQM",
+                href: "https://solscan.io/account/GqTBnFL4Pyhsa74yp3VihzhCAHb2ib3suYJzLBj3kDFE?cluster=devnet",
               },
             ]}
           />
@@ -69,10 +69,10 @@ export function Footer() {
         <div className="mt-14 pt-6 border-t border-[var(--color-border)] flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
           <p className="text-[12px] font-mono text-[var(--color-fg-dim)]">
             <span className="text-[var(--color-fg-faint)]">program</span>{" "}
-            ZKGMUfxiRCXFPnqz9zgqAnuqJy15jk7fKbR4o6FuEQM
+            GqTBnFL4Pyhsa74yp3VihzhCAHb2ib3suYJzLBj3kDFE
           </p>
           <p className="text-[11px] text-[var(--color-fg-faint)]">
-            Equium isn't an investment. It's a fair-launched experiment in
+            Teras isn't an investment. It's a fair-launched experiment in
             GPU-mineable money on a fast chain.
           </p>
         </div>

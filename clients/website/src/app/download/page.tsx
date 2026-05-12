@@ -3,9 +3,9 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 export const metadata = {
-  title: "Mine Equium with your GPU · install guide",
+  title: "Mine Teras with your GPU · install guide",
   description:
-    "Mine $EQM with the open-source GPU miner. Cross-platform via wgpu — Metal, Vulkan, DX12. Build from source in 5 minutes on macOS, Linux, or Windows. CPU fallback included.",
+    "Mine $TRS with the open-source GPU miner. Cross-platform via wgpu — Metal, Vulkan, DX12. Build from source in 5 minutes on macOS, Linux, or Windows. CPU fallback included.",
 };
 
 export default function DownloadPage() {
@@ -15,10 +15,10 @@ export default function DownloadPage() {
       <div className="pt-32 pb-20 px-6">
         <div className="max-w-3xl mx-auto">
           <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--color-rose)] mb-3 font-semibold">
-            Mine Equium
+            Mine Teras
           </div>
           <h1 className="text-[40px] md:text-[52px] font-black tracking-[-0.025em] leading-[1.05] mb-5">
-            Mine $EQM with your GPU.
+            Mine $TRS with your GPU.
           </h1>
           <p className="text-[17px] leading-[1.6] text-[var(--color-fg-dim)] max-w-2xl mb-3">
             Single Rust binary. No CUDA, no Electron, no proprietary
@@ -200,7 +200,7 @@ export default function DownloadPage() {
                 <strong>Save the wallet before destroying the rental.</strong>{" "}
                 vast.ai instances are ephemeral. The installer prints
                 a seed phrase + keypair path on every run — copy them
-                off the box, or your mined EQM goes with the rental.
+                off the box, or your mined TRS goes with the rental.
                 The{" "}
                 <Link href="/mine" className="text-[var(--color-rose)] hover:underline">
                   browser miner
@@ -229,7 +229,7 @@ export PATH="$HOME/.local/share/solana/install/active_release/bin:$PATH"`}</Pre>
 solana-keygen pubkey ~/.config/solana/id.json   # send a bit of SOL here`}</Pre>
             </Block>
             <Block label="4 · Build + run the GPU miner">
-              <Pre>{`git clone https://github.com/HannaPrints/equium.git
+              <Pre>{`git clone https://github.com/FlipZ3ro/TerasMine.git
 cd equium
 cargo build --release -p equium-gpu-miner
 
@@ -265,7 +265,7 @@ cargo build --release -p equium-gpu-miner
               Ubuntu, Debian, Arch, Fedora — anything with{" "}
               <Code>apt</Code>, <Code>pacman</Code>, or{" "}
               <Code>dnf</Code>.
-              <Pre>{`curl -fsSL https://raw.githubusercontent.com/HannaPrints/equium/master/scripts/install.sh \\
+              <Pre>{`curl -fsSL https://raw.githubusercontent.com/FlipZ3ro/TerasMine/master/scripts/install.sh \\
   -o ~/equium-install.sh && chmod +x ~/equium-install.sh && ~/equium-install.sh`}</Pre>
               <span className="text-[12px] text-[var(--color-fg-dim)]">
                 Detach-safe — launches the miner inside a{" "}
@@ -311,7 +311,7 @@ sudo dnf install -y vulkan-loader vulkan-tools
 # Skip this on AMD/Intel.
 sudo apt install -y nvidia-cuda-toolkit
 
-git clone https://github.com/HannaPrints/equium.git
+git clone https://github.com/FlipZ3ro/TerasMine.git
 cd equium
 
 # NVIDIA → enable the CUDA backend (fastest path, also bypasses
@@ -355,7 +355,7 @@ cargo build --release -p equium-gpu-miner --features cuda
               <strong>Easiest: one command inside WSL.</strong> After
               installing WSL2 + Ubuntu (step 1), drop into Ubuntu and
               run:
-              <Pre>{`curl -fsSL https://raw.githubusercontent.com/HannaPrints/equium/master/scripts/install.sh \\
+              <Pre>{`curl -fsSL https://raw.githubusercontent.com/FlipZ3ro/TerasMine/master/scripts/install.sh \\
   -o ~/equium-install.sh && chmod +x ~/equium-install.sh && ~/equium-install.sh`}</Pre>
               <span className="text-[12px] text-[var(--color-fg-dim)]">
                 Installs everything (Rust, Solana CLI, Vulkan,{" "}
@@ -402,7 +402,7 @@ solana-keygen pubkey ~/.config/solana/id.json    # send SOL here
 sudo apt install -y libvulkan1 vulkan-tools
 sudo apt install -y nvidia-cuda-toolkit   # NVIDIA only
 
-git clone https://github.com/HannaPrints/equium.git
+git clone https://github.com/FlipZ3ro/TerasMine.git
 cd equium
 
 # NVIDIA → enable the CUDA backend. AMD/Intel → drop --features cuda.
@@ -472,7 +472,7 @@ cargo build --release -p equium-gpu-miner --features cuda
               Full source + the WGSL/CUDA kernel implementations are
               at{" "}
               <a
-                href="https://github.com/HannaPrints/equium/tree/master/clients/gpu-miner"
+                href="https://github.com/FlipZ3ro/TerasMine/tree/master/clients/gpu-miner"
                 className="text-[var(--color-rose)] hover:underline"
                 target="_blank"
                 rel="noreferrer noopener"
@@ -507,22 +507,22 @@ cargo build --release -p equium-cli-miner
             <p className="text-[14px] leading-[1.6] text-[var(--color-fg-dim)]">
               The full source is at{" "}
               <a
-                href="https://github.com/HannaPrints/equium"
+                href="https://github.com/FlipZ3ro/TerasMine"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="text-[var(--color-rose)] hover:underline"
               >
-                github.com/HannaPrints/equium
+                github.com/FlipZ3ro/TerasMine
               </a>
               . Open an issue if you hit something specific or post in
               the X replies on{" "}
               <a
-                href="https://x.com/EquiumEQM"
+                href="https://x.com/TerasTRS"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="text-[var(--color-rose)] hover:underline"
               >
-                @EquiumEQM
+                @TerasTRS
               </a>
               .
             </p>

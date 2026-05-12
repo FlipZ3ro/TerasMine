@@ -19,13 +19,13 @@ export function PreLaunchPanel({ stage }: { stage: Stage }) {
           title: "The protocol is deployed, not yet open.",
           body: (
             <>
-              The Equium program is live on Solana mainnet at{" "}
+              The Teras program is live on Solana mainnet at{" "}
               <code className="font-mono text-[12.5px] text-[var(--color-teal)]">
-                ZKGM…uEQM
+                ZKGM…uTRS
               </code>{" "}
               and the build is{" "}
               <a
-                href="https://verify.osec.io/status/ZKGMUfxiRCXFPnqz9zgqAnuqJy15jk7fKbR4o6FuEQM"
+                href="https://verify.osec.io/status/GqTBnFL4Pyhsa74yp3VihzhCAHb2ib3suYJzLBj3kDFE"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="text-[var(--color-rose)] hover:underline"
@@ -84,12 +84,12 @@ export function PreLaunchPanel({ stage }: { stage: Stage }) {
           </Link>
           <span className="text-[var(--color-fg-faint)]">·</span>
           <a
-            href="https://x.com/EquiumEQM"
+            href="https://x.com/TerasTRS"
             target="_blank"
             rel="noreferrer noopener"
             className="text-[var(--color-fg-soft)] hover:text-[var(--color-fg)] hover:underline"
           >
-            Follow @EquiumEQM for launch
+            Follow @TerasTRS for launch
           </a>
         </div>
       </div>

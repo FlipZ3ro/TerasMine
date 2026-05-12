@@ -5,7 +5,7 @@ export const runtime = "nodejs";
 // Regenerate every 60s so chain state (block height) stays current in
 // Twitter/Discord embeds without forcing a redeploy after each round.
 export const revalidate = 60;
-export const alt = "Equium — GPU-mineable Solana token";
+export const alt = "Teras — GPU-mineable Solana token";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -83,7 +83,7 @@ export default async function OpenGraph() {
               E
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ fontSize: 30, fontWeight: 900 }}>Equium</div>
+              <div style={{ fontSize: 30, fontWeight: 900 }}>Teras</div>
               <div
                 style={{
                   fontSize: 14,
@@ -93,7 +93,7 @@ export default async function OpenGraph() {
                   marginTop: 2,
                 }}
               >
-                $EQM · SOLANA
+                $TRS · SOLANA
               </div>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default async function OpenGraph() {
         >
           <div style={{ display: "flex", gap: 32 }}>
             <Stat label="Hard cap" value="21M" color="#e85a8d" />
-            <Stat label="Block reward" value="25 EQM" color="#facc15" />
+            <Stat label="Block reward" value="25 TRS" color="#facc15" />
             <Stat label="Block height" value={state ? `#${state.blockHeight}` : "—"} color="#6ee7b7" />
             <Stat label="PoW" value="Equihash" color="#7dd3fc" />
           </div>

@@ -52,7 +52,7 @@ export function readProgram(connection: Connection): Program<any> {
   return new Program(idl as any, provider) as Program<any>;
 }
 
-export interface EquiumState {
+export interface TerasState {
   blockHeight: number;
   miningOpen: boolean;
   currentTargetHex: string;
@@ -92,13 +92,13 @@ const CACHE_TTL_SEC = 90;
  *
  * Returns null when Redis is empty or unreachable (degraded mode).
  */
-export async function fetchState(): Promise<EquiumState | null> {
+export async function fetchState(): Promise<TerasState | null> {
   const redis = getRedisClient();
   if (!redis) return fetchStateUncached();
   try {
-    const raw = await redis.get<EquiumState | string>("equium:state:v1");
+    const raw = await redis.get<TerasState | string>("equium:state:v1");
     if (!raw) return null;
-    if (typeof raw === "string") return JSON.parse(raw) as EquiumState;
+    if (typeof raw === "string") return JSON.parse(raw) as TerasState;
     return raw;
   } catch (e) {
     console.error("fetchState (redis) failed", e);
@@ -109,7 +109,7 @@ export async function fetchState(): Promise<EquiumState | null> {
 /** Chain-side state read. Kept as a fallback for environments without
  * a running indexer + Redis (e.g. local dev against a fresh devnet).
  * Production reads always go through `fetchState` above. */
-export async function fetchStateUncached(): Promise<EquiumState | null> {
+export async function fetchStateUncached(): Promise<TerasState | null> {
   try {
     const conn = readConnection();
     const program = readProgram(conn);

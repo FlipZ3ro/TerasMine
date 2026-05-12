@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type {
-  EquiumState,
+  TerasState,
   MinedBlock,
   LeaderboardEntry,
   HashrateSeries,
@@ -12,7 +12,7 @@ import { HashrateChart } from "./HashrateChart";
 import { PreLaunchPanel } from "./PreLaunchPanel";
 
 interface Props {
-  initialState: EquiumState | null;
+  initialState: TerasState | null;
   initialBlocks: MinedBlock[];
   initialLeaderboard: LeaderboardEntry[];
   initialSeries: HashrateSeries;
@@ -28,7 +28,7 @@ export function ExplorerDashboard({
   initialSeries,
   initialAllTime,
 }: Props) {
-  const [state, setState] = useState<EquiumState | null>(initialState);
+  const [state, setState] = useState<TerasState | null>(initialState);
   const [blocks, setBlocks] = useState<MinedBlock[]>(initialBlocks);
   const [leaderboard, setLeaderboard] =
     useState<LeaderboardEntry[]>(initialLeaderboard);
@@ -145,7 +145,7 @@ export function ExplorerDashboard({
             Explorer
           </h1>
           <p className="mt-2 text-[15px] text-[var(--color-fg-dim)]">
-            Real-time state of the Equium protocol.
+            Real-time state of the Teras protocol.
           </p>
         </div>
         <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--color-fg-dim)]">
@@ -165,7 +165,7 @@ export function ExplorerDashboard({
         />
         <StatCard
           label="Epoch reward"
-          value={`${formatEqm(state.epochReward)} EQM`}
+          value={`${formatEqm(state.epochReward)} TRS`}
           accent="gold"
         />
         <StatCard
@@ -222,7 +222,7 @@ export function ExplorerDashboard({
           <div className="text-[36px] md:text-[40px] font-black tracking-[-0.03em] leading-none mb-1">
             {formatEqm(state.cumulativeMined)}
             <span className="text-[18px] text-[var(--color-fg-dim)] ml-2 font-normal">
-              / 18.9M EQM
+              / 18.9M TRS
             </span>
           </div>
           <div className="text-[12px] font-mono text-[var(--color-fg-dim)] mt-1">
@@ -250,7 +250,7 @@ export function ExplorerDashboard({
                 Then reward
               </div>
               <div className="text-[18px] font-mono font-semibold">
-                {formatEqm(state.epochReward / 2)} EQM
+                {formatEqm(state.epochReward / 2)} TRS
               </div>
             </div>
           </div>
@@ -329,7 +329,7 @@ export function ExplorerDashboard({
                     Miner
                   </div>
                   <a
-                    href={`https://solscan.io/account/${b.winner}`}
+                    href={`https://solscan.io/account/${b.winner}?cluster=devnet`}
                     target="_blank"
                     rel="noreferrer"
                     className="text-[13px] font-mono text-[var(--color-teal)] hover:text-[var(--color-rose)] transition-colors"
@@ -342,7 +342,7 @@ export function ExplorerDashboard({
                     Reward
                   </div>
                   <div className="text-[14px] font-mono font-bold text-[var(--color-gold)]">
-                    +{formatEqm(b.reward)} EQM
+                    +{formatEqm(b.reward)} TRS
                   </div>
                 </div>
                 <div className="col-span-3 md:col-span-2">
@@ -355,7 +355,7 @@ export function ExplorerDashboard({
                 </div>
                 <div className="col-span-12 md:col-span-3 text-left md:text-right">
                   <a
-                    href={`https://solscan.io/tx/${b.sig}`}
+                    href={`https://solscan.io/tx/${b.sig}?cluster=devnet`}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[var(--color-fg-dim)] hover:text-[var(--color-rose)] transition-colors"
@@ -393,7 +393,7 @@ export function ExplorerDashboard({
       <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-elev)] p-7">
         <h3 className="text-[14px] font-bold mb-4">Protocol addresses</h3>
         <div className="grid md:grid-cols-2 gap-x-8 gap-y-2.5 font-mono text-[12px]">
-          <AddrRow label="Program" value="ZKGMUfxiRCXFPnqz9zgqAnuqJy15jk7fKbR4o6FuEQM" />
+          <AddrRow label="Program" value="GqTBnFL4Pyhsa74yp3VihzhCAHb2ib3suYJzLBj3kDFE" />
           <AddrRow label="Mint" value={state.mint} />
           <AddrRow label="Cluster" value="mainnet-beta" />
           <AddrRow label="PoW" value={`Equihash (${state.equihashN}, ${state.equihashK})`} />
@@ -460,7 +460,7 @@ function AllTimeList({ rows }: { rows: AllTimeEntry[] }) {
                 Miner
               </div>
               <a
-                href={`https://solscan.io/account/${row.miner}`}
+                href={`https://solscan.io/account/${row.miner}?cluster=devnet`}
                 target="_blank"
                 rel="noreferrer"
                 className="text-[13px] font-mono text-[var(--color-teal)] hover:text-[var(--color-rose)] transition-colors break-all"
@@ -491,7 +491,7 @@ function AllTimeList({ rows }: { rows: AllTimeEntry[] }) {
                 Earned
               </div>
               <div className="text-[14px] font-mono font-bold text-[var(--color-gold)]">
-                {formatEqm(row.totalRewardBase)} EQM
+                {formatEqm(row.totalRewardBase)} TRS
               </div>
             </div>
 
@@ -582,7 +582,7 @@ function LeaderboardList({ rows }: { rows: LeaderboardEntry[] }) {
                 Miner
               </div>
               <a
-                href={`https://solscan.io/account/${row.miner}`}
+                href={`https://solscan.io/account/${row.miner}?cluster=devnet`}
                 target="_blank"
                 rel="noreferrer"
                 className="text-[13px] font-mono text-[var(--color-teal)] hover:text-[var(--color-rose)] transition-colors break-all"
@@ -609,13 +609,13 @@ function LeaderboardList({ rows }: { rows: LeaderboardEntry[] }) {
               </div>
             </div>
 
-            {/* EQM total */}
+            {/* TRS total */}
             <div className="col-span-3 md:col-span-2">
               <div className="text-[10px] font-mono uppercase tracking-[0.15em] text-[var(--color-fg-dim)] mb-0.5">
                 Earned
               </div>
               <div className="text-[14px] font-mono font-bold text-[var(--color-gold)]">
-                {formatEqm(row.totalRewardBase)} EQM
+                {formatEqm(row.totalRewardBase)} TRS
               </div>
             </div>
 

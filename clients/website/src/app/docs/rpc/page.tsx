@@ -11,9 +11,9 @@ import {
 } from "@/components/docs/DocsPrimitives";
 
 export const metadata = {
-  title: "RPC setup · Equium docs",
+  title: "RPC setup · Teras docs",
   description:
-    "How to plug a free Helius RPC endpoint into the Equium desktop miner.",
+    "How to plug a free Helius RPC endpoint into the Teras desktop miner.",
 };
 
 export default function Page() {
@@ -22,7 +22,7 @@ export default function Page() {
       <DocTitle
         kicker="RPC setup"
         title="Plug in your RPC."
-        lede="The Equium desktop miner needs a Solana RPC endpoint to read on-chain state and submit mining transactions. The default public endpoint is heavily rate-limited; a free Helius key gives you 100,000 requests per day, which is more than enough for a single miner running around the clock."
+        lede="The Teras desktop miner needs a Solana RPC endpoint to read on-chain state and submit mining transactions. The default public endpoint is heavily rate-limited; a free Helius key gives you 100,000 requests per day, which is more than enough for a single miner running around the clock."
       />
 
       <Callout tone="info" title="Mining in the browser?">
@@ -51,7 +51,7 @@ export default function Page() {
           Mainnet and copy the full URL.
         </li>
         <li>
-          Open the Equium Miner desktop app, click <Code>Settings</Code> in
+          Open the Teras Miner desktop app, click <Code>Settings</Code> in
           the top-right, paste the URL into <strong>Custom RPC URL</strong>,
           and save. The URL is stored locally in the app's data folder and is
           never transmitted anywhere other than Helius.

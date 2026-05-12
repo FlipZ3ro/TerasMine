@@ -3,7 +3,7 @@ import { fetchState } from "@/lib/rpc";
 
 export const runtime = "nodejs";
 export const revalidate = 60;
-export const alt = "Mine $EQM in your browser";
+export const alt = "Mine $TRS in your browser";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -65,7 +65,7 @@ export default async function OpenGraph() {
               E
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ fontSize: 28, fontWeight: 900 }}>Equium</div>
+              <div style={{ fontSize: 28, fontWeight: 900 }}>Teras</div>
               <div
                 style={{
                   fontSize: 13,
@@ -75,7 +75,7 @@ export default async function OpenGraph() {
                   marginTop: 2,
                 }}
               >
-                $EQM · SOLANA
+                $TRS · SOLANA
               </div>
             </div>
           </div>
@@ -130,7 +130,7 @@ export default async function OpenGraph() {
               display: "flex",
             }}
           >
-            Mine $EQM.
+            Mine $TRS.
           </div>
           <div
             style={{
@@ -161,7 +161,7 @@ export default async function OpenGraph() {
               value={state ? `#${state.blockHeight}` : "—"}
               color="#facc15"
             />
-            <Stat label="Reward" value="25 EQM" color="#6ee7b7" />
+            <Stat label="Reward" value="25 TRS" color="#6ee7b7" />
             <Stat label="Block time" value="~1 min" color="#7dd3fc" />
           </div>
           <div
